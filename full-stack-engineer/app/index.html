@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logistix - Vendor Quote Engine & Onboarding MVP</title>
+  <!-- Google Fonts: Inter and Outfit for high-end typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- CSS Link -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Floating Ambient Gradients -->
+  <div class="gradient-glow top-left"></div>
+  <div class="gradient-glow bottom-right"></div>
+
+  <!-- ONBOARDING MODAL OVERLAY -->
+  <div id="onboarding-overlay" class="modal-overlay">
+    <div class="onboarding-card">
+      <div class="onboarding-header">
+        <div class="logo">
+          <span class="logo-dot"></span>
+          <span class="logo-text">LOGISTIX</span>
+        </div>
+        <button id="skip-onboarding" class="skip-btn">Skip</button>
+      </div>
+
+      <!-- Slide Container -->
+      <div class="slides-wrapper">
+        <!-- Slide 1 -->
+        <div class="onboarding-slide active" data-slide="1">
+          <div class="slide-visual">
+            <div class="pulse-container">
+              <div class="pulse-ring"></div>
+              <div class="pulse-ring delay-1"></div>
+              <span class="slide-big-icon">🏍️</span>
+            </div>
+          </div>
+          <h2>Instant Rider Match</h2>
+          <p>We connect your shop with active, verified dispatch riders nearby instantly.</p>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="onboarding-slide" data-slide="2">
+          <div class="slide-visual">
+            <div class="price-formula-visual">
+              <span class="formula-element">📍</span>
+              <span class="formula-operator">+</span>
+              <span class="formula-element">⚖️</span>
+              <span class="formula-operator">=</span>
+              <span class="formula-element price-tag">₦</span>
+            </div>
+          </div>
+          <h2>No Hidden Fees</h2>
+          <p>Transparent formula shown before you book. Lock in the price. No rider negotiation.</p>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="onboarding-slide" data-slide="3">
+          <div class="slide-visual">
+            <div class="whatsapp-card-visual">
+              <div class="wa-msg-bubble">
+                <div class="wa-sender">Logistix Bot</div>
+                <div class="wa-text">Rider on the way! Code: <b>5092</b></div>
+              </div>
+              <span class="wa-floating-logo">💬</span>
+            </div>
+          </div>
+          <h2>WhatsApp Notifications</h2>
+          <p>Get delivery confirmations, receipt receipts, and client tracking links directly on WhatsApp.</p>
+        </div>
+      </div>
+
+      <!-- Footer Control Panel -->
+      <div class="onboarding-footer">
+        <div class="slide-indicators">
+          <span class="indicator active" data-target="1"></span>
+          <span class="indicator" data-target="2"></span>
+          <span class="indicator" data-target="3"></span>
+        </div>
+        <button id="next-slide-btn" class="next-btn">Next ➔</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN VENDOR APP CONTAINER -->
+  <div class="app-container">
+    <header class="app-header">
+      <div class="header-branding">
+        <div class="app-logo">
+          <span class="logo-dot"></span>
+          <span class="logo-text">LOGISTIX</span>
+        </div>
+        <span class="app-badge">Vendor Portal</span>
+      </div>
+      <div class="header-actions">
+        <button id="reset-onboarding-btn" class="secondary-action-btn">Show Tour</button>
+        <div class="profile-pill">
+          <span class="profile-avatar">📦</span>
+          <span class="profile-name">Balogun Vendor</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="dashboard-grid">
+      <!-- LEFT COLUMN: INSTANT QUOTE CREATOR -->
+      <section class="quote-form-section glass-card">
+        <div class="section-title-wrapper">
+          <span class="section-icon">⚙️</span>
+          <h2>Instant Delivery Quote</h2>
+        </div>
+        <p class="section-desc">Fill in delivery specifications to calculate competitive-anchored pricing.</p>
+
+        <form id="quote-form" onsubmit="event.preventDefault();">
+          
+          <!-- Pickup Location -->
+          <div class="form-group">
+            <label for="pickup-address">Pickup Point</label>
+            <div class="input-with-action">
+              <input type="text" id="pickup-address" placeholder="Enter shop name or market street..." required value="Shop 12, Balogun Textile Market, Lagos">
+              <button type="button" id="use-plus-code-btn" class="plus-code-badge-btn" title="Use GPS Plus Code">
+                🎯 Get Coordinates
+              </button>
+            </div>
+            <div id="plus-code-info" class="helper-text hidden">Plus Code captured: <strong id="current-plus-code"></strong></div>
+          </div>
+
+          <!-- Destination Address -->
+          <div class="form-group">
+            <label for="dest-address">Destination Address</label>
+            <input type="text" id="dest-address" placeholder="Enter recipient address or area..." required value="45 Bode Thomas Street, Surulere">
+          </div>
+
+          <!-- Visual Package Type Selector (Low Literacy Focus) -->
+          <div class="form-group">
+            <label>Package Type (Tap to Choose)</label>
+            <div class="package-visual-grid">
+              <button type="button" class="pack-type-btn active" data-type="document">
+                <span class="pack-btn-icon">📄</span>
+                <span class="pack-btn-label">Document</span>
+                <span class="pack-btn-meta">Documents/Letters</span>
+              </button>
+              <button type="button" class="pack-type-btn" data-type="box">
+                <span class="pack-btn-icon">📦</span>
+                <span class="pack-btn-label">Medium Box</span>
+                <span class="pack-btn-meta">Shoes/Cosmetics</span>
+              </button>
+              <button type="button" class="pack-type-btn" data-type="sac">
+                <span class="pack-btn-icon">🛍️</span>
+                <span class="pack-btn-label">Large Sack</span>
+                <span class="pack-btn-meta">Bulk Fabric/Grains</span>
+              </button>
+            </div>
+            <input type="hidden" id="package-type" value="document">
+          </div>
+
+          <!-- Weight Slider Visual -->
+          <div class="form-group">
+            <div class="label-row">
+              <label for="package-weight">Estimated Weight</label>
+              <span id="weight-badge" class="value-highlight">2.0 kg</span>
+            </div>
+            <input type="range" id="package-weight" min="0.5" max="35" step="0.5" value="2.0">
+            <div class="slider-ticks">
+              <span>0.5kg</span>
+              <span>10kg</span>
+              <span>20kg</span>
+              <span>30kg+</span>
+            </div>
+          </div>
+
+          <!-- Get Quote Call To Action -->
+          <button type="submit" id="calculate-btn" class="primary-cta-btn">
+            Calculate Final Price ➔
+          </button>
+        </form>
+      </section>
+
+      <!-- RIGHT COLUMN: PRICING RESULTS & BOOKING ENGINE -->
+      <section class="results-display-section glass-card">
+        <!-- Empty State -->
+        <div id="results-empty-state" class="results-state-content">
+          <div class="empty-icon-wrap">📊</div>
+          <h3>Guaranteed Pricing Engine</h3>
+          <p>Submit the quote form on the left to calculate our transparent competitive-anchored pricing.</p>
+          <div class="guarantee-pills">
+            <span class="guarantee-pill">🔒 Price Lock Guarantee</span>
+            <span class="guarantee-pill">⚡ Nearest Rider Match</span>
+          </div>
+        </div>
+
+        <!-- Populated State -->
+        <div id="results-populated-state" class="results-state-content hidden">
+          <div class="success-banner">
+            <span class="success-badge-icon">✓</span>
+            Quote Locked & Guaranteed
+          </div>
+
+          <!-- Main Price Banner -->
+          <div class="price-hero-card">
+            <span class="price-hero-label">LOGISTIX TRANSPARENT FARE</span>
+            <div class="price-hero-value-wrap">
+              <span class="currency">₦</span>
+              <span id="final-fare-value" class="price-amount">0</span>
+            </div>
+            <p class="price-hero-sub">No negotiations. Riders cannot charge you more.</p>
+          </div>
+
+          <!-- Savings Calculator -->
+          <div class="savings-comparison-card">
+            <div class="comparison-row">
+              <span class="comp-label">Standard GIG Logistics Equivalent:</span>
+              <span id="gig-fare-val" class="comp-value strikethrough">₦0</span>
+            </div>
+            <div class="comparison-row highlight-row">
+              <span class="comp-label">Logistix Savings:</span>
+              <span id="savings-val" class="comp-value savings-positive">₦0 (0%)</span>
+            </div>
+            <div class="savings-progress-track">
+              <div id="savings-progress-bar" class="savings-progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Formula Detail Section (P-02 pain point resolution) -->
+          <div class="formula-breakdown-card">
+            <h4>How We Calcuate Your Price:</h4>
+            <div class="formula-items">
+              <div class="formula-item">
+                <span class="formula-item-label">🏍️ Base Dispatch Fare:</span>
+                <span id="base-fare-val" class="formula-item-value">₦600</span>
+              </div>
+              <div class="formula-item">
+                <span class="formula-item-label">🗺️ Zonal Distance Cost:</span>
+                <span id="distance-fare-val" class="formula-item-value">₦0</span>
+              </div>
+              <div class="formula-item">
+                <span class="formula-item-label">⚖️ Package Weight Premium:</span>
+                <span id="weight-fare-val" class="formula-item-value">₦0</span>
+              </div>
+              <div class="formula-item">
+                <span class="formula-item-label">🏷️ Package Coefficient:</span>
+                <span id="multiplier-fare-val" class="formula-item-value">x1.0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Booking Actions -->
+          <div class="booking-control-card">
+            <button id="book-now-btn" class="booking-cta-btn">
+              Confirm Ride & Alert via WhatsApp
+            </button>
+            <div class="disclaimer-note">
+              By clicking, you book the closest rider and trigger a WhatsApp tracking notification to recipient.
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+      <p>© 2026 Logistix. Created for Balogun Market MVP Phase 1 (June 18-25, 2026).</p>
+      <div class="footer-links">
+        <a href="../data-analyst/pain_matrix_analysis.md">Data Analyst Matrix</a>
+        <a href="../ui-ux-designer/design_system_spec.md">UI/UX Guide</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- WHATSAPP NOTIFICATION OVERLAY (SIMULATED FOR DEMO) -->
+  <div id="notification-overlay" class="modal-overlay hidden">
+    <div class="notification-card">
+      <div class="notification-header">
+        <span class="wa-header-icon">💬</span>
+        <div class="wa-header-text">
+          <span class="wa-contact-name">Logistix Alerts (Termii)</span>
+          <span class="wa-status-sub">Online</span>
+        </div>
+        <button id="close-notification-btn" class="close-wa-btn">×</button>
+      </div>
+      <div class="notification-body">
+        <div class="wa-time-divider">TODAY</div>
+        
+        <div class="wa-message wa-sent">
+          <div class="wa-bubble">
+            <span class="wa-bold">Logistix Dispatch Order #LGX-4089</span><br>
+            <p>Hello Vendor! Your pickup address is confirmed via Google Plus Code.</p>
+            <div class="wa-time">03:16</div>
+          </div>
+        </div>
+
+        <div class="wa-message wa-received">
+          <div class="wa-bubble">
+            <span class="wa-tag">Logistix Dispatch</span><br>
+            🎉 <span class="wa-bold">RIDER EN ROUTE!</span><br><br>
+            Your nearest rider, <span class="wa-bold">Chinedu (Motorcycle #LA-239A)</span> has accepted this booking.<br><br>
+            <b>Pickup Address:</b> <span id="wa-pickup">Balogun Shop A4</span><br>
+            <b>Destination:</b> <span id="wa-dest">Bode Thomas, Surulere</span><br>
+            <b>Total Fare:</b> <span id="wa-fare" class="wa-bold">₦1,400</span> (Price Locked)<br>
+            <b>OTP Security Code:</b> <span class="wa-badge-otp">5901</span><br><br>
+            🔗 Track live delivery: <a href="#" onclick="event.preventDefault();" class="wa-link">logistix.ng/tr/982A</a>
+            <div class="wa-time">Just now</div>
+          </div>
+        </div>
+      </div>
+      <div class="notification-footer">
+        <button id="notification-dismiss-btn" class="wa-dismiss-btn">Done & Return to Dashboard</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Script Link -->
+  <script src="app.js"></script>
+</body>
+</html>

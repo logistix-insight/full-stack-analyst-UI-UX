@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logistix - Interactive Style Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand-teal: #0F6E56;
+      --brand-teal-hover: #0A4B3A;
+      --brand-teal-light: #D5EAE3;
+      --brand-teal-glow: rgba(15, 110, 86, 0.15);
+      --dark-onyx: #1A1A1A;
+      --neutral-bg: #F8F9FA;
+      --neutral-card: #FFFFFF;
+      --text-main: #2D3748;
+      --text-muted: #718096;
+      --success-green: #059669;
+      --success-light: #D1FAE5;
+      --warning-amber: #D97706;
+      --warning-light: #FEF3C7;
+      
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-soft: 0 8px 30px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 10px 20px rgba(15, 110, 86, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--neutral-bg);
+      color: var(--text-main);
+      padding: 40px 20px;
+      line-height: 1.6;
+    }
+
+    header {
+      max-width: 1000px;
+      margin: 0 auto 40px auto;
+      border-bottom: 2px solid rgba(15, 110, 86, 0.1);
+      padding-bottom: 20px;
+    }
+
+    h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 36px;
+      color: var(--brand-teal);
+      font-weight: 800;
+    }
+
+    p.subtitle {
+      color: var(--text-muted);
+      font-size: 16px;
+      margin-top: 4px;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      gap: 40px;
+    }
+
+    section {
+      background: var(--neutral-card);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(15, 110, 86, 0.05);
+    }
+
+    h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 22px;
+      color: var(--dark-onyx);
+      margin-bottom: 20px;
+      border-left: 4px solid var(--brand-teal);
+      padding-left: 12px;
+    }
+
+    /* Colors Section */
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 20px;
+    }
+
+    .color-card {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+    }
+
+    .color-swatch {
+      height: 100px;
+    }
+
+    .color-info {
+      padding: 12px;
+      background: white;
+    }
+
+    .color-name {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--dark-onyx);
+    }
+
+    .color-val {
+      font-family: monospace;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Buttons Section */
+    .component-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 14px 28px;
+      font-size: 15px;
+      font-weight: 600;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--brand-teal), var(--brand-teal-hover));
+      color: white;
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(15, 110, 86, 0.25);
+      filter: brightness(1.1);
+    }
+
+    .btn-secondary {
+      background-color: var(--brand-teal-light);
+      color: var(--brand-teal);
+    }
+
+    .btn-secondary:hover {
+      background-color: #c4e1d7;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border: 2px solid var(--brand-teal);
+      color: var(--brand-teal);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--brand-teal-glow);
+    }
+
+    /* Badges */
+    .badge {
+      padding: 6px 12px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-pending {
+      background-color: var(--warning-light);
+      color: var(--warning-amber);
+    }
+
+    .badge-success {
+      background-color: var(--success-light);
+      color: var(--success-green);
+    }
+
+    /* Low Literacy Inputs */
+    .package-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      max-width: 500px;
+    }
+
+    .package-option {
+      border: 2px solid #E2E8F0;
+      border-radius: var(--radius-md);
+      padding: 20px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: white;
+    }
+
+    .package-option:hover {
+      border-color: var(--brand-teal);
+      transform: scale(1.02);
+    }
+
+    .package-option.active {
+      border-color: var(--brand-teal);
+      background-color: var(--brand-teal-glow);
+      box-shadow: 0 0 0 1px var(--brand-teal);
+    }
+
+    .package-icon {
+      font-size: 32px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .package-label {
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--dark-onyx);
+    }
+
+    /* Form Fields */
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 400px;
+      width: 100%;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .input-field {
+      padding: 14px;
+      border: 2px solid #E2E8F0;
+      border-radius: var(--radius-md);
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .input-field:focus {
+      border-color: var(--brand-teal);
+      box-shadow: 0 0 0 4px var(--brand-teal-glow);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Logistix</h1>
+    <p class="subtitle">Interactive Design System Guide • Day 1-2 Foundation</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Brand Color Palette</h2>
+      <div class="color-grid">
+        <div class="color-card">
+          <div class="color-swatch" style="background-color: var(--brand-teal);"></div>
+          <div class="color-info">
+            <div class="color-name">Teal Primary</div>
+            <div class="color-val">#0F6E56</div>
+          </div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background-color: var(--brand-teal-light);"></div>
+          <div class="color-info">
+            <div class="color-name">Teal Accent</div>
+            <div class="color-val">#D5EAE3</div>
+          </div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background-color: var(--dark-onyx);"></div>
+          <div class="color-info">
+            <div class="color-name">Dark Onyx</div>
+            <div class="color-val">#1A1A1A</div>
+          </div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background-color: var(--success-green);"></div>
+          <div class="color-info">
+            <div class="color-name">Emerald Success</div>
+            <div class="color-val">#059669</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Button States</h2>
+      <div class="component-flex">
+        <button class="btn btn-primary">Create Booking (Primary)</button>
+        <button class="btn btn-secondary">Get Estimate (Secondary)</button>
+        <button class="btn btn-outline">Go Back (Outline)</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Status Badges</h2>
+      <div class="component-flex">
+        <span class="badge badge-pending">
+          <span style="display:inline-block; width:6px; height:6px; background-color:var(--warning-amber); border-radius:50%;"></span>
+          Finding Rider
+        </span>
+        <span class="badge badge-success">
+          <span style="display:inline-block; width:6px; height:6px; background-color:var(--success-green); border-radius:50%;"></span>
+          Delivered
+        </span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Low-Literacy Selectors</h2>
+      <p style="color: var(--text-muted); font-size:14px; margin-bottom:16px;">
+        Instead of reading descriptions, vendors pick by visual category.
+      </p>
+      <div class="package-selector">
+        <div class="package-option active" onclick="toggleActive(this)">
+          <span class="package-icon">📄</span>
+          <span class="package-label">Document</span>
+        </div>
+        <div class="package-option" onclick="toggleActive(this)">
+          <span class="package-icon">📦</span>
+          <span class="package-label">Box/Parcel</span>
+        </div>
+        <div class="package-option" onclick="toggleActive(this)">
+          <span class="package-icon">🛍️</span>
+          <span class="package-label">Large Sack</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Inputs & Fields</h2>
+      <div class="input-group">
+        <label for="sample-input">Pickup Location (Enter shop name or plus code)</label>
+        <input type="text" id="sample-input" class="input-field" placeholder="e.g. Balogun Shop A4">
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function toggleActive(element) {
+      const options = element.parentElement.children;
+      for (let opt of options) {
+        opt.classList.remove('active');
+      }
+      element.classList.add('active');
+    }
+  </script>
+</body>
+</html>
